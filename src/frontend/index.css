@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Gun Game: Industrial Dark Theme ── */
+
+/* Bricolage Grotesque — display/HUD headings */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque-VariableFont.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* JetBrains Mono — scores, leaderboard, numbers */
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono-VariableFont.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.25rem;
+
+    /* ── Core palette: gunmetal dark + neon amber accent ── */
+    --background: 0.12 0.006 260;
+    --foreground: 0.92 0.01 90;
+    --card: 0.17 0.008 260;
+    --card-foreground: 0.92 0.01 90;
+    --popover: 0.17 0.008 260;
+    --popover-foreground: 0.92 0.01 90;
+
+    /* Amber-orange primary — ammo, kills, CTAs */
+    --primary: 0.72 0.18 55;
+    --primary-foreground: 0.1 0.008 260;
+
+    /* Secondary: steel blue-grey */
+    --secondary: 0.25 0.02 260;
+    --secondary-foreground: 0.85 0.01 90;
+
+    /* Muted: dim surface */
+    --muted: 0.2 0.01 260;
+    --muted-foreground: 0.55 0.01 90;
+
+    /* Accent: hot orange-red for danger */
+    --accent: 0.65 0.22 30;
+    --accent-foreground: 0.97 0.01 90;
+
+    /* Destructive: vivid red */
+    --destructive: 0.62 0.26 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.28 0.015 260;
+    --input: 0.22 0.012 260;
+    --ring: 0.72 0.18 55;
+
+    --chart-1: 0.72 0.18 55;
+    --chart-2: 0.65 0.22 30;
+    --chart-3: 0.55 0.15 200;
+    --chart-4: 0.82 0.2 90;
+    --chart-5: 0.48 0.24 264;
+
+    --sidebar: 0.15 0.008 260;
+    --sidebar-foreground: 0.92 0.01 90;
+    --sidebar-primary: 0.72 0.18 55;
+    --sidebar-primary-foreground: 0.1 0.008 260;
+    --sidebar-accent: 0.22 0.01 260;
+    --sidebar-accent-foreground: 0.85 0.01 90;
+    --sidebar-border: 0.28 0.015 260;
+    --sidebar-ring: 0.72 0.18 55;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Bricolage Grotesque", sans-serif;
+  }
+}
+
+/* ── Game-specific styles ── */
+.game-mono {
+  font-family: "JetBrains Mono", monospace;
+}
+
+.game-scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.08) 2px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+  pointer-events: none;
+}
+
+.game-glow-amber {
+  text-shadow: 0 0 12px oklch(0.72 0.18 55 / 0.8), 0 0 28px oklch(0.72 0.18 55 / 0.4);
+}
+
+.game-glow-red {
+  text-shadow: 0 0 12px oklch(0.62 0.26 25 / 0.9), 0 0 28px oklch(0.62 0.26 25 / 0.5);
+}
+
+.hud-panel {
+  background: linear-gradient(135deg, oklch(0.17 0.008 260 / 0.92) 0%, oklch(0.14 0.006 260 / 0.88) 100%);
+  border: 1px solid oklch(0.72 0.18 55 / 0.35);
+  backdrop-filter: blur(4px);
+}
+
+.btn-game {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: all 0.15s ease;
+}
+
+.btn-game:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+}
+
+.btn-game:active {
+  transform: translateY(0);
+}
+
+@keyframes flash-in {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.overlay-appear {
+  animation: flash-in 0.25s ease-out forwards;
+}
+
+@keyframes pulse-amber {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.6; }
+}
+
+.pulse-amber {
+  animation: pulse-amber 1.2s ease-in-out infinite;
+}
